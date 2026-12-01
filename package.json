@@ -1,0 +1,32 @@
+{
+  "name": "eletroforese-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulador 3D didático de eletroforese de DNA em gel de agarose para aulas de Biologia (Ensino Médio).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check .",
+    "check:fix": "biome check --write .",
+    "test": "bun test",
+    "test:wcag": "bun test tests/wcag-and-dom.test.ts"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/jsdom": "^30.0.0",
+    "@types/three": "^0.170.0",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.0.1",
+    "sass": "^1.108.2",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0"
+  }
+}

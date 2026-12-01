@@ -1,0 +1,15 @@
+# Dependências e build
+node_modules/
+dist/
+.vite/
+
+# Bun / logs
+*.log
+.DS_Store
+Thumbs.db
+
+# Ambiente e editores
+.env
+.env.*
+.vscode/
+!.vscode/extensions.json

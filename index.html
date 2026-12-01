@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador 3D — Eletroforese de DNA em Gel de Agarose</title>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Cabeçalho fixo (não sobrepõe o 3D) -->
+    <header class="top-bar">
+      <div class="brand">
+        <h1>Eletroforese de DNA em Gel de Agarose</h1>
+      </div>
+
+      <nav class="pipeline" aria-label="Pipeline sequencial do experimento">
+        <button type="button" class="pipe-node active" data-step="0" aria-current="step">
+          <span class="pipe-dot" aria-hidden="true">
+            <svg class="pipe-ring" viewBox="0 0 32 32" aria-hidden="true">
+              <circle class="pipe-ring-bg" cx="16" cy="16" r="13" />
+              <circle class="pipe-ring-fg" cx="16" cy="16" r="13" />
+            </svg>
+            <span class="pipe-num">1</span>
+            <svg class="pipe-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="pipe-label">Pipetar</span>
+        </button>
+
+        <div class="pipe-connector" data-conn="0" aria-hidden="true">
+          <div class="pipe-connector-fill"></div>
+        </div>
+
+        <button type="button" class="pipe-node" data-step="1">
+          <span class="pipe-dot" aria-hidden="true">
+            <svg class="pipe-ring" viewBox="0 0 32 32" aria-hidden="true">
+              <circle class="pipe-ring-bg" cx="16" cy="16" r="13" />
+              <circle class="pipe-ring-fg" cx="16" cy="16" r="13" />
+            </svg>
+            <span class="pipe-num">2</span>
+            <svg class="pipe-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="pipe-label">Ligar Fonte</span>
+        </button>
+
+        <div class="pipe-connector" data-conn="1" aria-hidden="true">
+          <div class="pipe-connector-fill"></div>
+        </div>
+
+        <button type="button" class="pipe-node" data-step="2">
+          <span class="pipe-dot" aria-hidden="true">
+            <svg class="pipe-ring" viewBox="0 0 32 32" aria-hidden="true">
+              <circle class="pipe-ring-bg" cx="16" cy="16" r="13" />
+              <circle class="pipe-ring-fg" cx="16" cy="16" r="13" />
+            </svg>
+            <span class="pipe-num">3</span>
+            <svg class="pipe-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="pipe-label">Corrida no Gel</span>
+        </button>
+
+        <div class="pipe-connector" data-conn="2" aria-hidden="true">
+          <div class="pipe-connector-fill"></div>
+        </div>
+
+        <button type="button" class="pipe-node" data-step="3">
+          <span class="pipe-dot" aria-hidden="true">
+            <svg class="pipe-ring" viewBox="0 0 32 32" aria-hidden="true">
+              <circle class="pipe-ring-bg" cx="16" cy="16" r="13" />
+              <circle class="pipe-ring-fg" cx="16" cy="16" r="13" />
+            </svg>
+            <span class="pipe-num">4</span>
+            <svg class="pipe-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="pipe-label">Luz UV e Leitura</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Painel lateral acoplado à esquerda (fora da área 3D) -->
+    <aside class="side-panel" aria-label="Guia da etapa e referências">
+      <section class="panel-section" aria-live="polite">
+        <p class="stage-tag" id="stage-tag">Etapa 1 de 4</p>
+        <h2 id="stage-title">Aplicação das amostras nos poços</h2>
+        <p id="stage-desc" class="stage-desc">
+          Com a micropipeta, aplicamos o DNA misturado ao corante de carregamento dentro dos poços do gel de agarose (submerso no tampão).
+        </p>
+
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span id="progress-label">Progresso do experimento</span>
+            <span id="progress-pct">0%</span>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-labelledby="progress-label"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            id="progress-bar"
+          >
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h3>Tamanho dos fragmentos</h3>
+        <ul class="legend-list">
+          <li class="legend-item">
+            <span class="swatch swatch-small" aria-hidden="true"></span>
+            <div>
+              <strong>200 pb — Fragmento curto</strong>
+              <p>Atravessa os poros com facilidade e percorre maior distância.</p>
+            </div>
+          </li>
+          <li class="legend-item">
+            <span class="swatch swatch-med" aria-hidden="true"></span>
+            <div>
+              <strong>600 pb — Fragmento médio</strong>
+              <p>Velocidade intermediária; estaciona na região central do gel.</p>
+            </div>
+          </li>
+          <li class="legend-item">
+            <span class="swatch swatch-large" aria-hidden="true"></span>
+            <div>
+              <strong>1.200 pb — Fragmento longo</strong>
+              <p>Encontra maior resistência nos poros e fica próximo ao poço.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel-section">
+        <h3>Composição das raias</h3>
+        <table class="lanes-table">
+          <caption class="sr-only">Amostras e tamanhos em pares de bases por raia</caption>
+          <thead>
+            <tr>
+              <th scope="col">Raia</th>
+              <th scope="col">Fragmentos (pb)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Ladder (régua)</td>
+              <td>1.200 • 600 • 200</td>
+            </tr>
+            <tr>
+              <td>2. Cena (referência)</td>
+              <td>1.200 • 200</td>
+            </tr>
+            <tr>
+              <td>3. Amostra A</td>
+              <td>600</td>
+            </tr>
+            <tr>
+              <td>4. Amostra B</td>
+              <td>1.200 • 200</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </aside>
+
+    <!-- Área dedicada exclusivamente ao experimento 3D -->
+    <main class="viewport" id="viewport" aria-label="Visualização interativa 3D da cuba de eletroforese">
+      <canvas id="scene-canvas" tabindex="0" aria-label="Modelo 3D interativo da cuba de eletroforese. Use o mouse para girar e dar zoom."></canvas>
+      <div id="labels-layer" aria-hidden="true"></div>
+      <p class="viewport-hint">Arraste para girar • Espaço: Iniciar/Pausar • R: Reiniciar • L: Loop</p>
+    </main>
+
+    <!-- Barra inferior fixa de controles (não sobrepõe o 3D) -->
+    <footer class="controls-bar">
+      <div class="control-group" role="toolbar" aria-label="Controles da simulação">
+        <button type="button" id="btn-play" class="btn btn-primary">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><polygon points="4,2 14,8 4,14" fill="currentColor"/></svg>
+          <span>Iniciar</span>
+        </button>
+        <button type="button" id="btn-reset" class="btn btn-secondary">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.4-3.5L2.5 6.4M2.5 2.5v3.9h3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Reiniciar</span>
+        </button>
+        <button type="button" id="btn-loop" class="btn btn-secondary" aria-pressed="false" title="Repete o experimento automaticamente ao final">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h9a3 3 0 0 1 0 6H4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="6,2 2,5 6,8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Loop</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

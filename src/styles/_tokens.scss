@@ -1,0 +1,47 @@
+// Breakpoints e constantes estruturais (Sass)
+$bp-compact: 1120px;
+$bp-mobile: 960px;
+$sidebar-width: 320px;
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-pill: 999px;
+$uv-cyan: #38bdf8;
+
+// Tema de Instrumento Científico — Acessível (WCAG AA/AAA)
+:root {
+  --bg-app: #eef2f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --border-color: #cbd5e1;
+  --border-strong: #94a3b8;
+  --text-primary: #0f172a; // contraste > 16:1 sobre #ffffff
+  --text-secondary: #334155; // contraste > 9:1 sobre #ffffff
+  --accent: #1d4ed8; // azul acessível: contraste 6.7:1 com #ffffff
+  --accent-hover: #1e40af;
+  --accent-soft: #dbeafe;
+  --accent-soft-text: #1e3a8a;
+  --focus-ring: #2563eb;
+  --success: #047857;
+  --swatch-small: #059669;
+  --swatch-med: #2563eb;
+  --swatch-large: #d97706;
+}
+
+body.uv-active {
+  --bg-app: #080d17;
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+  --border-color: #334155;
+  --border-strong: #64748b;
+  --text-primary: #f8fafc; // contraste > 16:1 sobre #111827
+  --text-secondary: #cbd5e1; // contraste > 10:1 sobre #111827
+  --accent: #0284c7;
+  --accent-hover: #0369a1;
+  --accent-soft: #0c4a6e;
+  --accent-soft-text: #e0f2fe;
+  --focus-ring: #{$uv-cyan};
+  --success: #10b981;
+  --swatch-small: #34d399;
+  --swatch-med: #60a5fa;
+  --swatch-large: #fbbf24;
+}
