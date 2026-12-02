@@ -46,7 +46,7 @@ body {
     "sidebar viewport"
     "sidebar footer";
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
 
   @media (max-width: tokens.$bp-mobile) {
     grid-template-columns: 1fr;
@@ -56,6 +56,10 @@ body {
       "viewport"
       "sidebar"
       "footer";
+  }
+
+  @media (max-width: tokens.$bp-phone) {
+    grid-template-rows: auto minmax(240px, 44dvh) minmax(0, 1fr) auto;
   }
 }
 

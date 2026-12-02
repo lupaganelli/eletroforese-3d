@@ -4,8 +4,144 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Simulador 3D — Eletroforese de DNA em Gel de Agarose</title>
+  <meta
+    name="description"
+    content="Simulador 3D interativo e gratuito de eletroforese de DNA em gel de agarose para aulas de Biologia. Pipete amostras, ligue a fonte de 120 V, observe a migração por pares de bases e identifique o suspeito sob luz UV."
+  />
+  <meta
+    name="keywords"
+    content="eletroforese de DNA, gel de agarose, simulador 3D, biologia molecular, DNA ladder, pares de bases, aula de biologia, ensino médio, luz UV, genética forense"
+  />
+  <meta name="author" content="Luiza Paganelli" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="https://lupaganelli.github.io/eletroforese-3d/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Open Graph / Compartilhamento em redes sociais -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Simulador 3D — Eletroforese de DNA" />
+  <meta property="og:title" content="Simulador 3D — Eletroforese de DNA em Gel de Agarose" />
+  <meta
+    property="og:description"
+    content="Simulador 3D interativo de eletroforese em gel de agarose: pipetagem, fonte 120 V, separação de fragmentos de DNA por tamanho e leitura sob luz UV."
+  />
+  <meta property="og:url" content="https://lupaganelli.github.io/eletroforese-3d/" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Simulador 3D — Eletroforese de DNA em Gel de Agarose" />
+  <meta
+    name="twitter:description"
+    content="Explore a eletroforese de DNA em gel de agarose em 3D: do preparo dos poços até a identificação das bandas sob luz UV."
+  />
+
+  <!-- Dados estruturados (Schema.org) para mecanismos de busca -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["WebApplication", "LearningResource"],
+      "name": "Simulador 3D — Eletroforese de DNA em Gel de Agarose",
+      "description": "Simulador 3D interativo e acessível de eletroforese de DNA em gel de agarose para aulas de Biologia, com 5 tamanhos de fragmentos (150 pb a 1.500 pb) e investigação forense com 3 suspeitos.",
+      "url": "https://lupaganelli.github.io/eletroforese-3d/",
+      "inLanguage": "pt-BR",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Simulation",
+      "educationalLevel": ["Ensino Médio", "Ensino Superior Introdutório"],
+      "about": {
+        "@type": "Thing",
+        "name": "Eletroforese em gel de agarose"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Luiza Paganelli"
+      }
+    }
+  </script>
+  <style>
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #eef2f6;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    #app {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease;
+    }
+
+    body.app-ready #app {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .app-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: #eef2f6;
+      color: #0f172a;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    body.app-ready .app-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .app-loader-spinner {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid #cbd5e1;
+      border-top-color: #1d4ed8;
+      animation: app-spin 0.8s linear infinite;
+    }
+
+    .app-loader-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+      margin: 0;
+    }
+
+    @keyframes app-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .app-loader-spinner {
+        animation: none;
+      }
+      #app,
+      .app-loader {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div id="app-loader" class="app-loader" role="status" aria-live="polite">
+    <div class="app-loader-spinner" aria-hidden="true"></div>
+    <p class="app-loader-text">Carregando simulador 3D…</p>
+  </div>
+
   <div id="app" class="app-shell">
     <!-- Cabeçalho fixo (não sobrepõe o 3D) -->
     <header class="top-bar">

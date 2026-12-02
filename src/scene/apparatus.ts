@@ -444,8 +444,8 @@ export function createApparatus(scene: THREE.Scene, labelsLayer: HTMLElement): A
 
   // Rótulos HTML projetados dentro da viewport
   const sceneLabelDefs: Array<{ text: string; pos: THREE.Vector3; cls: string }> = [
-    { text: "Polo (–)", pos: new THREE.Vector3(-3.65, 1.25, -0.25), cls: "pole-neg" },
-    { text: "Polo (+)", pos: new THREE.Vector3(3.65, 1.25, -0.25), cls: "pole-pos" },
+    { text: "Polo (–)", pos: new THREE.Vector3(-3.45, 1.15, -2.05), cls: "pole-neg" },
+    { text: "Polo (+)", pos: new THREE.Vector3(3.45, 1.15, -2.05), cls: "pole-pos" },
     { text: "Poços", pos: new THREE.Vector3(WELL_X, 0.92, -1.95), cls: "" },
     { text: "Gel de Agarose", pos: new THREE.Vector3(0.4, 0.92, 1.98), cls: "" },
     { text: "Fonte 120 V", pos: new THREE.Vector3(0, 1.35, -3.7), cls: "" },

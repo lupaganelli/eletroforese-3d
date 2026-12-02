@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Eletroforese de DNA em Gel de Agarose</title>
+  <rect width="64" height="64" rx="14" fill="#0f172a" />
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2" />
+
+  <!-- Poços no topo do gel -->
+  <rect x="11" y="10" width="11" height="4" rx="1.5" fill="#475569" />
+  <rect x="26.5" y="10" width="11" height="4" rx="1.5" fill="#475569" />
+  <rect x="42" y="10" width="11" height="4" rx="1.5" fill="#475569" />
+
+  <!-- Raia 1: Ladder (5 bandas) -->
+  <rect x="11" y="19" width="11" height="4" rx="2" fill="#fb923c" />
+  <rect x="11" y="27" width="11" height="4" rx="2" fill="#fbbf24" />
+  <rect x="11" y="35" width="11" height="4" rx="2" fill="#c084fc" />
+  <rect x="11" y="43" width="11" height="4" rx="2" fill="#60a5fa" />
+  <rect x="11" y="51" width="11" height="4" rx="2" fill="#34d399" />
+
+  <!-- Raia 2: Cena do crime -->
+  <rect x="26.5" y="19" width="11" height="4" rx="2" fill="#fb923c" />
+  <rect x="26.5" y="35" width="11" height="4" rx="2" fill="#c084fc" />
+  <rect x="26.5" y="51" width="11" height="4" rx="2" fill="#34d399" />
+
+  <!-- Raia 3: Suspeito compatível -->
+  <rect x="42" y="19" width="11" height="4" rx="2" fill="#fb923c" />
+  <rect x="42" y="35" width="11" height="4" rx="2" fill="#c084fc" />
+  <rect x="42" y="51" width="11" height="4" rx="2" fill="#34d399" />
+</svg>

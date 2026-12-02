@@ -13,11 +13,21 @@
     border-top: 1px solid var(--border-color);
     max-height: 220px;
   }
+
+  @media (max-width: tokens.$bp-phone) {
+    max-height: none;
+    min-height: 0;
+    overscroll-behavior: contain;
+  }
 }
 
 .panel-section {
   padding: 16px 18px;
   border-bottom: 1px solid var(--border-color);
+
+  @media (max-width: tokens.$bp-phone) {
+    padding: 12px 14px;
+  }
 
   &:last-child {
     border-bottom: none;

@@ -71,7 +71,7 @@ export const SIZE_INFO: Record<FragmentSize, SizeInfo> = {
   1500: {
     color: 0xc2410c,
     uvColor: 0xfb923c,
-    targetX: -1.35,
+    targetX: -1.45,
     radius: 0.135,
     speedBias: 0.68,
     label: "1.500 pb",
@@ -79,7 +79,7 @@ export const SIZE_INFO: Record<FragmentSize, SizeInfo> = {
   1000: {
     color: 0xd97706,
     uvColor: 0xfbbf24,
-    targetX: -0.45,
+    targetX: -0.4,
     radius: 0.12,
     speedBias: 0.76,
     label: "1.000 pb",

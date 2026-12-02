@@ -43,8 +43,19 @@ export function createSceneSetup(
     };
   }
 
+  function computeFov(width: number, height: number): number {
+    const aspect = width / height;
+    // Em telas mais estreitas/retrato (celular), amplia o FOV para enquadrar toda a cuba e rótulos
+    return aspect < 1.45 ? Math.min(74, Math.round(46 * (1.45 / aspect) ** 0.7)) : 44;
+  }
+
   const initSize = getViewportSize();
-  const camera = new THREE.PerspectiveCamera(44, initSize.width / initSize.height, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(
+    computeFov(initSize.width, initSize.height),
+    initSize.width / initSize.height,
+    0.1,
+    100,
+  );
   camera.position.set(0.1, 5.8, 8.6);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -63,9 +74,9 @@ export function createSceneSetup(
 
   const camPresets: Record<CameraPresetKey, CameraPreset> = {
     overview: { pos: new THREE.Vector3(0.1, 5.8, 8.6), target: new THREE.Vector3(0, 0.25, -0.2) },
-    wells: { pos: new THREE.Vector3(-4.1, 3.0, 4.3), target: new THREE.Vector3(-2.35, 0.4, 0) },
+    wells: { pos: new THREE.Vector3(-4.4, 3.3, 4.9), target: new THREE.Vector3(-2.25, 0.65, 0) },
     pores: { pos: new THREE.Vector3(0.2, 2.25, 4.9), target: new THREE.Vector3(0.25, 0.35, 0.15) },
-    top: { pos: new THREE.Vector3(0.05, 8.2, 0.01), target: new THREE.Vector3(0.05, 0.25, 0) },
+    top: { pos: new THREE.Vector3(0.05, 8.8, 0.01), target: new THREE.Vector3(0.05, 0.25, 0) },
   };
 
   const hemiLight = new THREE.HemisphereLight(0xffffff, 0xb8c7d9, 0.95);
@@ -89,6 +100,7 @@ export function createSceneSetup(
 
   function resizeViewport(): void {
     const { width, height } = getViewportSize();
+    camera.fov = computeFov(width, height);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);

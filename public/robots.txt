@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lupaganelli.github.io/eletroforese-3d/sitemap.xml

@@ -249,10 +249,11 @@ export function createSimulationEngine(
     const project = (vec: THREE.Vector3): { x: number; y: number } | null => {
       const v = vec.clone().project(camera);
       if (v.z > 1) return null;
-      return {
-        x: (v.x * 0.5 + 0.5) * width,
-        y: (-v.y * 0.5 + 0.5) * height,
-      };
+      const x = (v.x * 0.5 + 0.5) * width;
+      const y = (-v.y * 0.5 + 0.5) * height;
+      // Oculta rótulos que ficariam cortados fora da área visível do canvas
+      if (x < 16 || x > width - 16 || y < 10 || y > height - 10) return null;
+      return { x, y };
     };
 
     apparatus.sceneLabels.forEach((item) => {
@@ -319,6 +320,19 @@ export function createSimulationEngine(
   function start(): void {
     const clock = new THREE.Clock();
     applySimulationAt(0, 0);
+
+    // Renderiza o primeiro frame antes de revelar a interface (evita FOUC e canvas vazio)
+    controls.update();
+    updateProjectedLabels();
+    renderer.render(scene, camera);
+
+    requestAnimationFrame(() => {
+      document.body.classList.add("app-ready");
+      const loader = document.getElementById("app-loader");
+      if (loader) {
+        loader.setAttribute("aria-hidden", "true");
+      }
+    });
 
     function animate(): void {
       requestAnimationFrame(animate);

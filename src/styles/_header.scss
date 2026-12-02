@@ -11,6 +11,11 @@
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-color);
   z-index: 10;
+
+  @media (max-width: tokens.$bp-phone) {
+    padding: 8px 12px;
+    gap: 8px;
+  }
 }
 
 .brand {
@@ -21,6 +26,10 @@
     font-size: 17px;
     font-weight: 700;
     letter-spacing: -0.01em;
+
+    @media (max-width: tokens.$bp-phone) {
+      font-size: 15px;
+    }
   }
 }
 
@@ -29,6 +38,11 @@
   display: flex;
   align-items: center;
   gap: 0;
+
+  @media (max-width: tokens.$bp-phone) {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 
 .pipe-dot {
@@ -89,6 +103,12 @@
   @media (max-width: tokens.$bp-compact) {
     font-size: 12px;
   }
+
+  @media (max-width: tokens.$bp-phone) {
+    font-size: 11px;
+    line-height: 1.15;
+    text-align: center;
+  }
 }
 
 .pipe-node {
@@ -103,6 +123,15 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+
+  @media (max-width: tokens.$bp-phone) {
+    flex-direction: column;
+    gap: 3px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 4px 3px;
+    justify-content: center;
+  }
 
   &:hover {
     background: var(--bg-subtle);
@@ -156,6 +185,14 @@
 
   @media (max-width: tokens.$bp-compact) {
     width: 20px;
+  }
+
+  @media (max-width: tokens.$bp-phone) {
+    flex: 1;
+    width: auto;
+    min-width: 10px;
+    max-width: 28px;
+    margin-bottom: 14px;
   }
 
   &-fill {

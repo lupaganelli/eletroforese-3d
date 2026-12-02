@@ -21,6 +21,10 @@
     color: var(--text-secondary);
     font-size: 12px;
     pointer-events: none;
+
+    @media (max-width: tokens.$bp-phone) {
+      display: none;
+    }
   }
 }
 
@@ -28,6 +32,7 @@
   display: block;
   width: 100%;
   height: 100%;
+  touch-action: none;
 }
 
 #labels-layer {
@@ -49,6 +54,18 @@
   font-weight: 700;
   white-space: nowrap;
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+
+  @media (max-width: tokens.$bp-mobile) {
+    font-size: 11px;
+    padding: 1px 6px;
+  }
+
+  @media (max-width: tokens.$bp-phone) {
+    font-size: 9.5px;
+    padding: 1px 4px;
+    border-width: 1px;
+    letter-spacing: -0.02em;
+  }
 
   body.uv-active & {
     background: #0f172a;
