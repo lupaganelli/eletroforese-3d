@@ -18,12 +18,12 @@
     "test:wcag": "bun test tests/wcag-and-dom.test.ts"
   },
   "dependencies": {
-    "three": "^0.170.0"
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
     "@types/jsdom": "^30.0.0",
-    "@types/three": "^0.170.0",
+    "@types/three": "^0.187.0",
     "axe-core": "^4.14.1",
     "jsdom": "^31.0.1",
     "sass": "^1.108.2",
