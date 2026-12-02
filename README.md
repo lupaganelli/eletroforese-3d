@@ -8,17 +8,18 @@ A **eletroforese em gel de agarose** é uma técnica clássica de biologia molec
 
 1. **Pipetagem nos poços**: as amostras de DNA misturadas a um corante de carregamento são aplicadas nos poços moldados no gel de agarose, que fica submerso em solução tampão condutora.
 2. **Ligação da fonte elétrica (120 V)**: como a molécula de DNA possui **carga elétrica negativa** (devido aos grupos fosfato), ao ligar a fonte os fragmentos são repelidos pelo polo negativo (`–`) e atraídos em direção ao polo positivo (`+`).
-3. **Migração através dos poros do gel**: a matriz de agarose funciona como uma peneira microscópica. **Fragmentos menores (200 pb)** atravessam os poros com facilidade e percorrem uma distância maior; **fragmentos maiores (1.200 pb)** sofrem mais resistência e ficam próximos aos poços.
-4. **Luz UV / Azul e leitura das bandas**: sob iluminação UV/azul, as bandas de DNA tornam-se fluorescentes. Comparando as posições com o **DNA Ladder** (régua molecular de referência), é possível identificar que a **Amostra B** apresenta exatamente o mesmo perfil de bandas da **Cena (referência)**.
+3. **Migração através dos poros do gel**: a matriz de agarose funciona como uma peneira microscópica. **Fragmentos menores (150 pb)** atravessam os poros com facilidade e percorrem uma distância maior; **fragmentos maiores (1.500 pb)** sofrem mais resistência e ficam próximos aos poços.
+4. **Luz UV / Azul e identificação do culpado**: sob iluminação UV/azul, as bandas de DNA tornam-se fluorescentes. Comparando as posições de todas as bandas com o **DNA Ladder** (régua molecular de referência com 5 tamanhos: `1.500`, `1.000`, `600`, `350` e `150 pb`) e com a **Cena do crime**, os alunos podem investigar qual dos três suspeitos possui exatamente o mesmo perfil genético.
 
-### Composição das raias no simulador
+### Composição das raias no simulador (gabarito para o professor)
 
-| Raia | Amostra           | Fragmentos (pb)   |
-| ---- | ----------------- | ----------------- |
-| 1    | Ladder (régua)    | 1.200 • 600 • 200 |
-| 2    | Cena (referência) | 1.200 • 200       |
-| 3    | Amostra A         | 600               |
-| 4    | Amostra B         | 1.200 • 200       |
+| Raia | Amostra        | Fragmentos (pb)                 |
+| ---- | -------------- | ------------------------------- |
+| 1    | Ladder (régua) | 1.500 • 1.000 • 600 • 350 • 150 |
+| 2    | Cena do crime  | 1.500 • 600 • 150               |
+| 3    | Suspeito A     | 1.500 • 1.000 • 350             |
+| 4    | Suspeito B     | 1.500 • 600 • 150 _(coincide)_  |
+| 5    | Suspeito C     | 1.000 • 600 • 150               |
 
 ## Funcionalidades
 

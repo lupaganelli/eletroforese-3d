@@ -39,9 +39,9 @@ This file defines the architecture, coding standards, accessibility rules, and v
    - Preserve visible focus indicators (`:focus-visible`), `prefers-reduced-motion` support, and keyboard shortcuts (`Space`, `R`, `L`, `1`–`4`).
    - Maintain 0 `axe-core` violations (`bun run test:wcag`).
 4. **Scientific & Pedagogical Invariants**:
-   - Smaller DNA fragments must always migrate farther through the gel (`targetX` of `200 pb` > `600 pb` > `1.200 pb` > `WELL_X`).
+   - Smaller DNA fragments must always migrate farther through the gel (`targetX` of `150 pb` > `350 pb` > `600 pb` > `1.000 pb` > `1.500 pb` > `WELL_X`).
    - `STAGES` must cover `[0, 1]` continuously without gaps or overlaps.
-   - `Amostra B` bands must match `Cena` (reference) to preserve the teaching narrative.
+   - Exactly one suspect lane (`Suspeito B`) must match `Cena` (crime scene reference) while the other suspects differ, preserving the forensic teaching narrative.
 
 ## Definition of Done
 

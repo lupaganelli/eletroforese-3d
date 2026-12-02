@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import {
+  FRAGMENT_SIZES,
   getStageIndex,
   LANES,
   SIZE_INFO,
@@ -35,14 +36,21 @@ describe("Configuração experimental da eletroforese", () => {
     expect(getStageIndex(1)).toBe(3);
   });
 
-  test("regra biológica: fragmentos menores migram mais longe a partir do poço", () => {
-    expect(SIZE_INFO[1200].targetX).toBeGreaterThan(WELL_X);
-    expect(SIZE_INFO[600].targetX).toBeGreaterThan(SIZE_INFO[1200].targetX);
-    expect(SIZE_INFO[200].targetX).toBeGreaterThan(SIZE_INFO[600].targetX);
+  test("regra biológica: ao menos 5 tamanhos e fragmentos menores migram mais longe", () => {
+    expect(FRAGMENT_SIZES.length).toBeGreaterThanOrEqual(5);
+
+    const sortedDesc = [...FRAGMENT_SIZES].sort((a, b) => b - a);
+    let prevX = WELL_X;
+    for (const size of sortedDesc) {
+      const info = SIZE_INFO[size];
+      expect(info).toBeDefined();
+      expect(info.targetX).toBeGreaterThan(prevX);
+      prevX = info.targetX;
+    }
   });
 
-  test("todas as raias referenciam tamanhos válidos e mantêm compatibilidade Cena === Amostra B", () => {
-    expect(LANES.length).toBe(4);
+  test("5 raias válidas e exatamente um suspeito coincide com a Cena do crime", () => {
+    expect(LANES.length).toBe(5);
     for (const lane of LANES) {
       expect(lane.sizes.length).toBeGreaterThan(0);
       for (const size of lane.sizes) {
@@ -50,10 +58,19 @@ describe("Configuração experimental da eletroforese", () => {
       }
     }
 
+    const ladder = LANES.find((l) => l.name === "Ladder");
     const cena = LANES.find((l) => l.name === "Cena");
-    const amostraB = LANES.find((l) => l.name === "Amostra B");
+    const suspects = LANES.filter((l) => l.name.startsWith("Suspeito"));
+
+    expect(ladder?.sizes).toEqual(FRAGMENT_SIZES);
     expect(cena).toBeDefined();
-    expect(amostraB).toBeDefined();
-    expect(amostraB?.sizes).toEqual(cena?.sizes);
+    expect(suspects.length).toBe(3);
+
+    const matchingSuspects = suspects.filter(
+      (s) =>
+        s.sizes.length === cena?.sizes.length && s.sizes.every((sz, idx) => sz === cena.sizes[idx]),
+    );
+    expect(matchingSuspects).toHaveLength(1);
+    expect(matchingSuspects[0].name).toBe("Suspeito B");
   });
 });

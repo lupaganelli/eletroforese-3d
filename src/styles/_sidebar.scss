@@ -119,16 +119,24 @@
   margin-top: 3px;
   border: 1px solid rgba(0, 0, 0, 0.25);
 
-  &-small {
-    background: var(--swatch-small);
+  &-xs {
+    background: var(--swatch-xs);
   }
 
-  &-med {
-    background: var(--swatch-med);
+  &-sm {
+    background: var(--swatch-sm);
   }
 
-  &-large {
-    background: var(--swatch-large);
+  &-md {
+    background: var(--swatch-md);
+  }
+
+  &-lg {
+    background: var(--swatch-lg);
+  }
+
+  &-xl {
+    background: var(--swatch-xl);
   }
 }
 

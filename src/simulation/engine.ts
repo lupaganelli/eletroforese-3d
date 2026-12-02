@@ -3,6 +3,7 @@ import {
   type CameraPresetKey,
   getStageIndex,
   LANES,
+  SIZE_INFO,
   STAGE_CAM_KEYS,
   STAGES,
   TOTAL_DURATION_SEC,
@@ -140,8 +141,8 @@ export function createSimulationEngine(
     const pipEnd = STAGES[0].tEnd;
     if (simTime < pipEnd) {
       const local = simTime / pipEnd;
-      const perLane = local * 4;
-      const laneIdx = Math.min(3, Math.floor(perLane));
+      const perLane = local * LANES.length;
+      const laneIdx = Math.min(LANES.length - 1, Math.floor(perLane));
       const sub = perLane - laneIdx;
 
       apparatus.pipetteGroup.visible = true;
@@ -207,7 +208,7 @@ export function createSimulationEngine(
         return;
       }
       frag.mesh.visible = runFrac < 0.995;
-      const speedBias = frag.size === 200 ? 1.0 : frag.size === 600 ? 0.86 : 0.72;
+      const speedBias = SIZE_INFO[frag.size].speedBias;
       const localP = Math.min(1, runFrac / speedBias);
       const eased = 1 - (1 - localP) ** 1.5;
       const curX = WELL_X + (frag.targetX - WELL_X) * eased;

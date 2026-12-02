@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { type FragmentSize, LANES, SIZE_INFO, WELL_X } from "../config/experiment";
+import { FRAGMENT_SIZES, type FragmentSize, LANES, SIZE_INFO, WELL_X } from "../config/experiment";
 
 export interface BubbleData {
   baseX: number;
@@ -195,7 +195,7 @@ export function createApparatus(scene: THREE.Scene, labelsLayer: HTMLElement): A
   });
 
   LANES.forEach((lane) => {
-    const well = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.3, 0.56), wellEmptyMat);
+    const well = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.3, 0.44), wellEmptyMat);
     well.position.set(WELL_X, 0.41, lane.z);
     tankGroup.add(well);
 
@@ -206,7 +206,7 @@ export function createApparatus(scene: THREE.Scene, labelsLayer: HTMLElement): A
       emissive: 0x1e3a8a,
       emissiveIntensity: 0.2,
     });
-    const fill = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.24, 0.5), fillMat);
+    const fill = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.24, 0.38), fillMat);
     fill.position.set(WELL_X, 0.39, lane.z);
     fill.scale.y = 0.001;
     fill.visible = false;
@@ -401,7 +401,7 @@ export function createApparatus(scene: THREE.Scene, labelsLayer: HTMLElement): A
         const fragGeo = new THREE.CapsuleGeometry(info.radius * 0.42, info.radius * 1.1, 4, 8);
         const frag = new THREE.Mesh(fragGeo, fragMat);
         frag.rotation.z = Math.PI / 2;
-        const zOff = (k - 1.5) * 0.11;
+        const zOff = (k - 1.5) * 0.085;
         frag.position.set(WELL_X, 0.34, lane.z + zOff);
         frag.visible = false;
         tankGroup.add(frag);
@@ -426,7 +426,7 @@ export function createApparatus(scene: THREE.Scene, labelsLayer: HTMLElement): A
         opacity: 0,
         roughness: 0.25,
       });
-      const band = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.22, 0.56), bandMat);
+      const band = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.22, 0.44), bandMat);
       band.position.set(info.targetX, 0.34, lane.z);
       band.visible = false;
       tankGroup.add(band);
@@ -449,10 +449,11 @@ export function createApparatus(scene: THREE.Scene, labelsLayer: HTMLElement): A
     { text: "Poços", pos: new THREE.Vector3(WELL_X, 0.92, -1.95), cls: "" },
     { text: "Gel de Agarose", pos: new THREE.Vector3(0.4, 0.92, 1.98), cls: "" },
     { text: "Fonte 120 V", pos: new THREE.Vector3(0, 1.35, -3.7), cls: "" },
-    { text: "1. Ladder", pos: new THREE.Vector3(-3.05, 0.52, LANES[0].z), cls: "" },
-    { text: "2. Cena", pos: new THREE.Vector3(-3.05, 0.52, LANES[1].z), cls: "" },
-    { text: "3. Amostra A", pos: new THREE.Vector3(-3.05, 0.52, LANES[2].z), cls: "" },
-    { text: "4. Amostra B", pos: new THREE.Vector3(-3.05, 0.52, LANES[3].z), cls: "" },
+    ...LANES.map((lane, index) => ({
+      text: `${index + 1}. ${lane.name}`,
+      pos: new THREE.Vector3(-3.05, 0.52, lane.z),
+      cls: "",
+    })),
   ];
 
   const sceneLabels: ProjectedLabel[] = sceneLabelDefs.map((item) => {
@@ -463,11 +464,12 @@ export function createApparatus(scene: THREE.Scene, labelsLayer: HTMLElement): A
     return { text: item.text, pos: item.pos, el };
   });
 
-  const uvSizeLabelDefs: Array<{ text: string; pos: THREE.Vector3 }> = [
-    { text: "1.200 pb", pos: new THREE.Vector3(SIZE_INFO[1200].targetX, 0.62, -1.78) },
-    { text: "600 pb", pos: new THREE.Vector3(SIZE_INFO[600].targetX, 0.62, -1.78) },
-    { text: "200 pb", pos: new THREE.Vector3(SIZE_INFO[200].targetX, 0.62, -1.78) },
-  ];
+  const uvSizeLabelDefs: Array<{ text: string; pos: THREE.Vector3 }> = FRAGMENT_SIZES.map(
+    (size) => ({
+      text: SIZE_INFO[size].label,
+      pos: new THREE.Vector3(SIZE_INFO[size].targetX, 0.62, -1.78),
+    }),
+  );
 
   const uvSizeLabels: ProjectedLabel[] = uvSizeLabelDefs.map((item) => {
     const el = document.createElement("div");

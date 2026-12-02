@@ -22,9 +22,11 @@ $uv-cyan: #38bdf8;
   --accent-soft-text: #1e3a8a;
   --focus-ring: #2563eb;
   --success: #047857;
-  --swatch-small: #059669;
-  --swatch-med: #2563eb;
-  --swatch-large: #d97706;
+  --swatch-xs: #059669;
+  --swatch-sm: #2563eb;
+  --swatch-md: #9333ea;
+  --swatch-lg: #d97706;
+  --swatch-xl: #c2410c;
 }
 
 body.uv-active {
@@ -41,7 +43,9 @@ body.uv-active {
   --accent-soft-text: #e0f2fe;
   --focus-ring: #{$uv-cyan};
   --success: #10b981;
-  --swatch-small: #34d399;
-  --swatch-med: #60a5fa;
-  --swatch-large: #fbbf24;
+  --swatch-xs: #34d399;
+  --swatch-sm: #60a5fa;
+  --swatch-md: #c084fc;
+  --swatch-lg: #fbbf24;
+  --swatch-xl: #fb923c;
 }
