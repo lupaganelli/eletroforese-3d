@@ -1,6 +1,7 @@
 {
   "name": "eletroforese-3d",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "Simulador 3D didático de eletroforese de DNA em gel de agarose para aulas de Biologia (Ensino Médio).",

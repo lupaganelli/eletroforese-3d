@@ -60,3 +60,7 @@ bun run preview     # Visualiza localmente o build de produção
 O workflow em [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) executa automaticamente `bun run check`, `bun test` e `bun run build` a cada push na branch `main` e publica a pasta `dist/` no GitHub Pages.
 
 No repositório do GitHub, basta ativar **Settings → Pages → Source: GitHub Actions**.
+
+## Licença
+
+Distribuído sob a licença **MIT**. Consulte o arquivo [`LICENSE`](LICENSE) para mais detalhes.
